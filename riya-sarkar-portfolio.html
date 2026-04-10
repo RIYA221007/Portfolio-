@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Riya Sarkar — Salesforce Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --cream: #ede7d6;
+    --accent: #c84b2f;
+    --accent2: #1a3a5c;
+    --mid: #7a6e5f;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  header {
+    position: relative;
+    padding: 60px 64px 0;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .issue-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--mid);
+    text-transform: uppercase;
+    padding-top: 6px;
+    line-height: 2.2;
+  }
+
+  .badge-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+  }
+
+  .cert-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5px 12px;
+    display: inline-block;
+  }
+
+  .cert-badge.red  { background: var(--accent); }
+  .cert-badge.navy { background: var(--accent2); }
+
+  .name-block {
+    text-align: center;
+    flex: 1;
+    padding: 0 32px;
+  }
+
+  .name-block h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(64px, 10vw, 120px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  .name-block h1 em { font-style: italic; color: var(--accent); }
+
+  .tagline-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 0 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .tagline-strip .dot {
+    width: 4px; height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--ink);
+    margin-top: 24px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .header-nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding-bottom: 16px;
+    position: relative;
+  }
+
+  .header-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .header-nav a:hover::after { width: 100%; }
+
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 64px;
+  }
+
+  section {
+    padding: 80px 0;
+    border-bottom: 1px solid rgba(13,13,13,0.15);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 48px;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* NUMBERS ROW */
+  .numbers-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    border: 1.5px solid var(--ink);
+    margin-bottom: 64px;
+  }
+
+  .number-cell {
+    padding: 28px 20px;
+    border-right: 1.5px solid var(--ink);
+    text-align: center;
+  }
+
+  .number-cell:last-child { border-right: none; }
+
+  .number-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .number-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    display: block;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #2a2a2a;
+    margin-bottom: 20px;
+  }
+
+  .about-pillars {
+    border: 1.5px solid var(--ink);
+  }
+
+  .pillar {
+    padding: 24px 28px;
+    border-bottom: 1.5px solid var(--ink);
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .pillar:last-child { border-bottom: none; }
+  .pillar:hover { background: var(--ink); }
+  .pillar:hover .pillar-title,
+  .pillar:hover .pillar-desc { color: var(--paper); }
+
+  .pillar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    transition: color 0.25s;
+  }
+
+  .pillar-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+    line-height: 1.6;
+    transition: color 0.25s;
+  }
+
+  /* CALLOUT */
+  .callout-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    margin: 0 -64px;
+  }
+
+  .callout-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.8vw, 34px);
+    font-weight: 700;
+    line-height: 1.3;
+    max-width: 640px;
+  }
+
+  .callout-text em { color: var(--accent); font-style: italic; }
+
+  .callout-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.45);
+    text-align: right;
+    flex-shrink: 0;
+    line-height: 2.2;
+  }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; }
+
+  .project-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 32px;
+    align-items: start;
+    padding: 44px 0;
+    border-bottom: 1px solid rgba(13,13,13,0.12);
+    position: relative;
+  }
+
+  .project-item::before {
+    content: '';
+    position: absolute;
+    left: -64px; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.35s ease;
+  }
+
+  .project-item:hover::before { transform: scaleY(1); }
+
+  .project-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .presales-flag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--accent2);
+    color: var(--paper);
+    padding: 3px 10px;
+    margin-bottom: 12px;
+  }
+
+  .project-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: #3a3a3a;
+    line-height: 1.75;
+    max-width: 560px;
+    margin-bottom: 16px;
+  }
+
+  .project-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+
+  .project-outcome { text-align: right; min-width: 140px; padding-top: 4px; }
+
+  .outcome-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--accent2);
+    line-height: 1;
+    display: block;
+  }
+
+  .outcome-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    display: block;
+    margin-top: 6px;
+  }
+
+  /* AI SPOTLIGHT */
+  .ai-spotlight {
+    background: var(--accent2);
+    color: var(--paper);
+    padding: 48px 64px;
+    margin: 0 -64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .ai-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.5vw, 30px);
+    font-weight: 700;
+    line-height: 1.35;
+    max-width: 560px;
+  }
+
+  .ai-text em { font-style: italic; color: #7eb4e0; }
+
+  .ai-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid rgba(245,240,232,0.3);
+    color: rgba(245,240,232,0.7);
+    padding: 14px 20px;
+    flex-shrink: 0;
+    line-height: 2.2;
+    text-align: center;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border: 1.5px solid var(--ink);
+  }
+
+  .skill-group {
+    padding: 36px 32px;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .skill-group:nth-child(2n)       { border-right: none; }
+  .skill-group:nth-last-child(-n+2) { border-bottom: none; }
+
+  .skill-group-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .skill-list li {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #2a2a2a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-list li::before { content: '—'; color: var(--accent); flex-shrink: 0; }
+
+  /* CERTS */
+  .certs-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border: 1.5px solid var(--ink);
+  }
+
+  .cert-item {
+    padding: 32px 20px;
+    border-right: 1.5px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .cert-item:last-child { border-right: none; }
+  .cert-item:hover { background: var(--ink); }
+  .cert-item:hover .cert-name,
+  .cert-item:hover .cert-year { color: var(--paper); }
+  .cert-item:hover .cert-icon { opacity: 0.15; }
+  .cert-item.inprogress { background: rgba(26,58,92,0.05); }
+  .cert-item.inprogress:hover { background: var(--accent2); }
+
+  .cert-icon {
+    font-size: 36px;
+    opacity: 0.06;
+    position: absolute;
+    bottom: 12px; right: 14px;
+    transition: opacity 0.3s;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+  }
+
+  .cert-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+  }
+
+  .cert-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    transition: color 0.3s;
+  }
+
+  .cert-year.progress { color: var(--accent2); }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 64px;
+    border-top: 3px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .footer-contact {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--mid);
+    text-align: right;
+    line-height: 2;
+  }
+
+  .footer-contact a { color: var(--accent); text-decoration: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1000px) {
+    .numbers-row { grid-template-columns: repeat(3, 1fr); }
+    .numbers-row .number-cell:nth-child(3) { border-right: none; }
+    .numbers-row .number-cell:nth-child(n+4) { border-top: 1.5px solid var(--ink); }
+    .numbers-row .number-cell:nth-child(6) { border-right: none; }
+    .certs-row { grid-template-columns: repeat(3, 1fr); }
+    .certs-row .cert-item:nth-child(3) { border-right: none; }
+    .certs-row .cert-item:nth-child(n+4) { border-top: 1.5px solid var(--ink); }
+    .certs-row .cert-item:last-child { border-right: none; }
+  }
+
+  @media (max-width: 900px) {
+    header, main { padding-left: 28px; padding-right: 28px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .skill-group { border-right: none !important; }
+    .skill-group:last-child { border-bottom: none !important; }
+    .callout-box, .ai-spotlight { flex-direction: column; margin: 0 -28px; padding: 40px 28px; }
+    .callout-meta, .ai-badge { text-align: left; }
+    .project-item { grid-template-columns: 48px 1fr; }
+    .project-outcome { display: none; }
+    .project-number { font-size: 32px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-contact { text-align: center; }
+    .header-top { flex-direction: column; align-items: center; }
+    .badge-stack { align-items: center; }
+    .numbers-row { grid-template-columns: repeat(2, 1fr); }
+    .numbers-row .number-cell:nth-child(2n) { border-right: none; }
+    .numbers-row .number-cell:nth-child(n+3) { border-top: 1.5px solid var(--ink); }
+  }
+
+  @media (max-width: 600px) {
+    .certs-row { grid-template-columns: 1fr 1fr; }
+    .certs-row .cert-item { border-bottom: 1.5px solid var(--ink) !important; border-top: none !important; }
+    .certs-row .cert-item:nth-child(2n) { border-right: none; }
+    .certs-row .cert-item:last-child { border-bottom: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="issue-tag animate delay-1">
+      Salesforce Consultant<br/>West Bengal, India<br/>3+ Years · 7+ Projects
+    </div>
+    <div class="name-block animate delay-2">
+      <h1>RIYA<br/><em>SARKAR</em></h1>
+      <div class="tagline-strip">
+        <span>CRM Specialist</span><span class="dot"></span>
+        <span>FSL Expert</span><span class="dot"></span>
+        <span>Solutions Architect</span><span class="dot"></span>
+        <span>Pre-Sales Lead</span>
+      </div>
+    </div>
+    <div class="badge-stack animate delay-1">
+      <div class="cert-badge">5× Certified</div>
+      <div class="cert-badge red">90% Demo-to-Close</div>
+      <div class="cert-badge navy">Speaker · Bharat Dreamin' 2024</div>
+    </div>
+  </div>
+  <nav class="header-nav animate delay-3">
+    <a href="#about">About</a>
+    <a href="#numbers">Numbers</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- NUMBERS -->
+  <section id="numbers" style="border-bottom:none; padding-bottom:0;">
+    <div class="section-label">By the Numbers</div>
+    <div class="section-title" style="margin-bottom:32px;">Results that<br/><em>speak.</em></div>
+    <div class="numbers-row">
+      <div class="number-cell">
+        <span class="number-value">9/10</span>
+        <span class="number-desc">Demos converted to signed deals</span>
+      </div>
+      <div class="number-cell">
+        <span class="number-value">90%</span>
+        <span class="number-desc">Demo-to-close conversion rate</span>
+      </div>
+      <div class="number-cell">
+        <span class="number-value">98%</span>
+        <span class="number-desc">Average client CSAT across all engagements</span>
+      </div>
+      <div class="number-cell">
+        <span class="number-value">48h</span>
+        <span class="number-desc">To rescue &amp; redeploy a failing demo</span>
+      </div>
+      <div class="number-cell">
+        <span class="number-value">500+</span>
+        <span class="number-desc">Professionals reached as conference speaker</span>
+      </div>
+      <div class="number-cell">
+        <span class="number-value">20%</span>
+        <span class="number-desc">Lift in company pre-sales conversion from reusable demo orgs</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">Profile</div>
+    <div class="section-title">The person<br/>behind the <em>builds.</em></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>Functional Salesforce Consultant, Solutions Architect, and 5× Certified Professional</strong> with 3+ years of end-to-end implementation experience across Sales, Service, and Field Service Clouds.</p>
+        <p>I bridge the gap between messy client asks and clean, scalable Salesforce solutions — running <strong>technical discovery, live demos, objection handling, and POC builds</strong> for C-suite and technical buyers alike, then delivering exactly what I promised post-signature.</p>
+        <p>Currently leading delivery across 3+ enterprise projects at <strong>Valuehub</strong>, and building out <strong>Agentforce</strong> expertise to demo Salesforce's AI-native capabilities to the next generation of enterprise buyers.</p>
+      </div>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-title">Solutions Engineering</div>
+          <div class="pillar-desc">Technical Discovery · Demo Scripting · POC Builds · Live Objection Handling · Competitive Positioning</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Pre-Sales & Consulting</div>
+          <div class="pillar-desc">Discovery-to-Demo-to-Close · RFP & Proposal Support · C-Suite & Technical Buyer Engagement</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Project & Delivery Leadership</div>
+          <div class="pillar-desc">End-to-End Implementation · Sprint Planning · UAT · Go-Live & Hypercare · 10+ Member Teams</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Salesforce Platform Depth</div>
+          <div class="pillar-desc">Sales, Service & FSL Clouds · Flow Automation · Salesforce Maps · Omnichannel · Agentforce (in progress)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALLOUT -->
+  <div class="callout-box">
+    <div class="callout-text">
+      Speaker at <em>Bharat Dreamin' 2024</em> — presented Slack + FSL Integration to 500+ Salesforce professionals. Top Performer of the Year, 2024.
+    </div>
+    <div class="callout-meta">
+      Valuehub<br/>Top Performer<br/>2024<br/>·&nbsp;·&nbsp;·<br/>3 Go-Lives<br/>100% Adoption
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">Selected Work</div>
+    <div class="section-title">Deals won.<br/><em>Products shipped.</em></div>
+    <div class="projects-list">
+
+      <div class="project-item">
+        <div class="project-number">01</div>
+        <div class="project-body">
+          <div class="presales-flag">Pre-Sales Win → Delivery Lead</div>
+          <div class="project-meta">MedTech · Singapore, Vietnam, Europe · Ongoing</div>
+          <div class="project-name">Olympus MedTech Systems</div>
+          <div class="project-desc">Won a competitive demo against established SIs, then led the full delivery. Currently architecting a scalable Service Cloud & FSL solution including Entitlements, Milestones, and Omnichannel routing across 3 geographies — acting as primary client interface and SME for all modules.</div>
+          <div class="project-tags">
+            <span class="tag">Service Cloud</span><span class="tag">FSL</span>
+            <span class="tag">Entitlements</span><span class="tag">Omnichannel</span>
+            <span class="tag">Competitive Win</span>
+          </div>
+        </div>
+        <div class="project-outcome">
+          <span class="outcome-number">3</span>
+          <span class="outcome-label">Geographies</span>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-number">02</div>
+        <div class="project-body">
+          <div class="presales-flag">Full Pre-Sales Cycle</div>
+          <div class="project-meta">Energy & FMCG · Singapore · 245 Days</div>
+          <div class="project-name">5-Hour Energy Drink</div>
+          <div class="project-desc">Ran the end-to-end presales cycle from initial discovery through competitive live demo to contract close. Then led full delivery — designing SLAs, dashboards, and complex automations for high-volume field operations. Result: zero post-go-live issues and 100% user adoption.</div>
+          <div class="project-tags">
+            <span class="tag">Service Cloud</span><span class="tag">Flow Automation</span>
+            <span class="tag">SLA Design</span><span class="tag">Dashboards</span><span class="tag">Full Cycle</span>
+          </div>
+        </div>
+        <div class="project-outcome">
+          <span class="outcome-number">100%</span>
+          <span class="outcome-label">User Adoption</span>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-number">03</div>
+        <div class="project-body">
+          <div class="presales-flag">Demo-to-Decision: 1 Week</div>
+          <div class="project-meta">Healthcare · Manila, Philippines · 122 Days</div>
+          <div class="project-name">Manila Hearing Aid</div>
+          <div class="project-desc">Won the deal and delivered a full Salesforce org in 15 days following a high-pressure, same-week demo-to-decision cycle. Owned BRDs, configuration, demos, and user training end-to-end — zero handoff gaps.</div>
+          <div class="project-tags">
+            <span class="tag">Sales Cloud</span><span class="tag">Service Cloud</span>
+            <span class="tag">BRD</span><span class="tag">Solo Consultant</span>
+          </div>
+        </div>
+        <div class="project-outcome">
+          <span class="outcome-number">15</span>
+          <span class="outcome-label">Days to Full Org</span>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-number">04</div>
+        <div class="project-body">
+          <div class="presales-flag">Demo Rescue · 48 Hours</div>
+          <div class="project-meta">Funeral Services · Philippines · 63 Days</div>
+          <div class="project-name">Arlington Funeral Church</div>
+          <div class="project-desc">Inherited a failing demo 48 hours before a critical client presentation. Rebuilt it using dynamic Flows, delivered live — deal signed. Then completed a full FSL setup including Gantt, mobile app, and real-time dispatch in record time as the sole consultant.</div>
+          <div class="project-tags">
+            <span class="tag">FSL</span><span class="tag">Gantt</span>
+            <span class="tag">Mobile Dispatch</span><span class="tag">Flow</span><span class="tag">Demo Recovery</span>
+          </div>
+        </div>
+        <div class="project-outcome">
+          <span class="outcome-number">48h</span>
+          <span class="outcome-label">Demo Rescue</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AGENTFORCE SPOTLIGHT -->
+  <div class="ai-spotlight">
+    <div class="ai-text">
+      Currently building <em>Agentforce</em> expertise — learning to demo and position Salesforce's AI-native capabilities for the next generation of enterprise buyers.
+    </div>
+    <div class="ai-badge">
+      Salesforce AI Associate<br/>Certified · 2025<br/>·&nbsp;·&nbsp;·<br/>Agentforce<br/>In Progress
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">Expertise</div>
+    <div class="section-title">What I bring<br/>to the <em>table.</em></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Solutions Engineering & Pre-Sales</div>
+        <ul class="skill-list">
+          <li>Technical Discovery & Demo Scripting</li>
+          <li>POC / Demo Org Builds</li>
+          <li>Live Objection Handling</li>
+          <li>RFP & Proposal Support</li>
+          <li>Competitive Positioning</li>
+          <li>C-Suite & Technical Buyer Engagement</li>
+          <li>Pre-Sales Strategy</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Salesforce Platform</div>
+        <ul class="skill-list">
+          <li>Sales, Service & Field Service Clouds</li>
+          <li>Flow Automation (Record, Screen, Scheduled)</li>
+          <li>Salesforce Maps & Omnichannel</li>
+          <li>Entitlements & Milestones</li>
+          <li>Education & Experience Clouds</li>
+          <li>Reports, Dashboards & Validation Rules</li>
+          <li>Agentforce (in progress)</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Project & Delivery Leadership</div>
+        <ul class="skill-list">
+          <li>End-to-End Project Execution</li>
+          <li>Stakeholder Management</li>
+          <li>Risk & Scope Management</li>
+          <li>Agile / Scrum & Sprint Planning</li>
+          <li>UAT Strategy & Rollout</li>
+          <li>Go-Live & Hypercare Management</li>
+          <li>Jira & Project Tracking</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Client & Business Enablement</div>
+        <ul class="skill-list">
+          <li>Discovery Workshops & BRD Documentation</li>
+          <li>Persona-based UX Design</li>
+          <li>Team Mentorship & Enablement</li>
+          <li>Process Optimisation</li>
+          <li>Post-Implementation Review</li>
+          <li>User Training (50+ users)</li>
+          <li>FSL + Slack Integration</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-label">Credentials</div>
+    <div class="section-title">Certified &<br/><em>proven.</em></div>
+    <div class="certs-row">
+      <div class="cert-item">
+        <div class="cert-name">Salesforce Certified Administrator</div>
+        <div class="cert-year">2023</div>
+        <div class="cert-icon">★</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Salesforce Certified Service Cloud Consultant</div>
+        <div class="cert-year">2024</div>
+        <div class="cert-icon">★</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Salesforce Certified Field Service Consultant</div>
+        <div class="cert-year">2024</div>
+        <div class="cert-icon">★</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Salesforce Security & Privacy Accredited Professional</div>
+        <div class="cert-year">2024</div>
+        <div class="cert-icon">★</div>
+      </div>
+      <div class="cert-item inprogress">
+        <div class="cert-name">Salesforce AI Associate</div>
+        <div class="cert-year progress">2025</div>
+        <div class="cert-icon">◈</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="footer-name">Riya Sarkar</div>
+  <div class="footer-contact">
+    <a href="mailto:riyasarkar994@gmail.com">riyasarkar994@gmail.com</a><br/>
+    +91 7074506229 &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/riya-sarkar-2249b3246" target="_blank">LinkedIn</a><br/>
+    Krishnanagar, West Bengal, India
+  </div>
+</footer>
+
+</body>
+</html>
